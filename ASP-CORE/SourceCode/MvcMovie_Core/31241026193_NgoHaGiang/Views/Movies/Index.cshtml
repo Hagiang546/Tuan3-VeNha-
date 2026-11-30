@@ -1,0 +1,53 @@
+@model IEnumerable<_31241026193_NgoHaGiang.Models.Movie>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="fw-bold mb-4" style="color: #c2185b;">
+    <i class="bi bi-stars text-warning me-2"></i>31241026193 - Ngô Hà Giang
+</h2>
+
+<div class="container">
+    <div class="row grid-demo g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-3" style="border-radius: 20px; background-color: #ffffff; border: 1.5px solid #f8bbd0 !important;">
+                    <div class="text-center mb-3">
+                        <img src="@item.PicturePath" style="width: 200px; border-radius: 15px;" class="shadow-sm" />
+                    </div>
+                    <p class="mb-2">
+                        <strong style="color: #ad1457;"><i class="bi bi-film me-1"></i>@Html.DisplayNameFor(model => model.Title):</strong>
+                        @Html.DisplayFor(modelItem => item.Title)
+                    </p>
+                    <p class="mb-2">
+                        <strong style="color: #ad1457;"><i class="bi bi-star-fill text-warning me-1"></i>@Html.DisplayNameFor(model => model.Rated):</strong>
+                        @Html.DisplayFor(modelItem => item.Rated)
+                    </p>
+                    <p class="mb-2">
+                        <strong style="color: #ad1457;"><i class="bi bi-tag-fill me-1"></i>@Html.DisplayNameFor(model => model.Price):</strong>
+                        @Html.DisplayFor(modelItem => item.Price)
+                    </p>
+                    <p class="mb-2">
+                        <strong style="color: #ad1457;"><i class="bi bi-chat-heart-fill me-1"></i>@Html.DisplayNameFor(model => model.Summary):</strong>
+                        @Html.DisplayFor(modelItem => item.Summary)
+                    </p>
+                    <p class="mb-2">
+                        <strong style="color: #ad1457;"><i class="bi bi-calendar-heart me-1"></i>@Html.DisplayNameFor(model => model.ReleaseDate):</strong>
+                        @item.ReleaseDate.ToString("dd/MM/yyyy")
+                    </p>
+                    <p class="mb-3">
+                        <strong style="color: #ad1457;"><i class="bi bi-bookmark-heart-fill me-1"></i>@Html.DisplayNameFor(model => model.Genre):</strong>
+                        @Html.DisplayFor(modelItem => item.GenreObj.Name)
+                    </p>
+                    <div class="mt-auto">
+                        <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">
+                            <i class="bi bi-bag-heart-fill me-1"></i>Mua
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
